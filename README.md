@@ -97,3 +97,25 @@ dados da proposta, os PDFs e os entregáveis digitais (como o painel do SPDA).
   `python3 -I tools/publicar_proposta.py PASTA`. O script imprime o código do cliente. Faça commit de
   `propostas/` e publique. Para atualizar sem trocar o código, use `--codigo XXXX-XXXX-XXXX`.
 - O código não é guardado em lugar nenhum do site: anote-o no registro interno de propostas.
+
+## Selo digital e validador de documentos (`/verificar/`)
+
+Propostas, laudos e relatórios saem com um **selo digital de autenticidade**: faixa na margem de
+todas as páginas e um selo com QR code na última (ou numa folha de autenticação, se não houver
+espaço). Cada documento tem um código único e o SHA-256 do arquivo registrado em `documentos/`.
+Em `valeeng.com.br/verificar/` qualquer pessoa digita o código ou envia o PDF; o navegador calcula o
+SHA-256 (o arquivo não sai do computador) e compara com o registro.
+
+```bash
+pip install pypdf reportlab qrcode pillow          # + pyhanko para assinar com e-CNPJ A1
+python3 -I tools/selar_documento.py selar ENTRADA.pdf SAIDA.pdf \
+  --numero VE-2026-003 --titulo "Proposta Comercial - Objeto" --responsavel "Nome"
+git add documentos && git commit -m "Registra VE-2026-003" && git push   # publica o registro
+```
+
+* Com e-CNPJ **A1**: acrescente `--pfx certificado.pfx` (senha em `VALLE_PFX_SENHA`). O PDF sai
+  também com assinatura ICP-Brasil (PAdES), validável em validar.iti.gov.br.
+* Com e-CNPJ **A3** (token/cartão): use `--icp-externa`, assine o PDF no computador e rode
+  `tools/selar_documento.py registrar ASSINADO.pdf --codigo XXXX-XXXX-XXXX --substituir-hash`.
+* Revisão ou cancelamento: `tools/selar_documento.py status --codigo ... --situacao substituido|cancelado`.
+* Os registros são públicos: não coloque nome de cliente nem valores no título.

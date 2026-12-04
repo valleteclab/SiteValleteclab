@@ -17,6 +17,15 @@
 		Referrer-Policy "no-referrer"
 	}
 
+	# Validador de documentos: registros sempre atualizados (cancelamentos
+	# aparecem na hora) e fora dos buscadores.
+	@verificar path /verificar /verificar/* /documentos/*
+	header @verificar {
+		Cache-Control "no-store"
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "no-referrer"
+	}
+
 	# Imagens e demais arquivos: cache de 1 hora.
 	@static path /assets/*
 	header @static Cache-Control "public, max-age=3600"
