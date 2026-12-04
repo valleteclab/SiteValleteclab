@@ -84,3 +84,16 @@ O domínio passa pelo proxy da Cloudflare. O `Caddyfile` manda `Cache-Control: n
 e os links de `css/style.css` e `js/main.js` em `index.html` levam um `?v=...` que deve ser trocado a cada
 publicação que altere esses arquivos (qualquer valor novo serve). Se uma mudança não aparecer, limpe o cache
 no painel da Cloudflare em Caching, Purge Everything.
+
+## Portal de propostas (`/proposta/`)
+
+O cliente abre `https://valeeng.com.br/proposta/?n=VE-2026-001`, digita o código de acesso e vê os
+dados da proposta, os PDFs e os entregáveis digitais (como o painel do SPDA).
+
+- Número: `VE-AAAA-NNN` (sequencial no ano). Revisões ficam no campo `revisao` (Rev. 0, Rev. 1...).
+- Tudo é cifrado (AES-256-GCM, chave PBKDF2 de número + código). Sem o código não dá para ler nem o
+  nome do cliente, então os arquivos podem ficar no repositório e no servidor estático.
+- Para publicar: monte uma pasta com `proposta.json` (modelo em `tools/exemplo/`) e os arquivos, e rode
+  `python3 -I tools/publicar_proposta.py PASTA`. O script imprime o código do cliente. Faça commit de
+  `propostas/` e publique. Para atualizar sem trocar o código, use `--codigo XXXX-XXXX-XXXX`.
+- O código não é guardado em lugar nenhum do site: anote-o no registro interno de propostas.
