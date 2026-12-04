@@ -1,0 +1,29 @@
+{
+  "numero": "VE-2026-001",
+  "revisao": "Rev. 0",
+  "cliente": "Nome do cliente",
+  "contato": "Nome do contato no cliente",
+  "local": "Cidade/UF",
+  "objeto": "Objeto da proposta, como no pedido do cliente",
+  "resumo": "Resumo em um parágrafo do que a proposta cobre.",
+  "emitida": "2026-12-05",
+  "validade": "2027-02-03",
+  "valor": "R$ 0,00 + CBS/IBS",
+  "prazo": "Prazo de execução",
+  "status": "Em análise pelo cliente",
+  "etapas": [
+    {"nome": "Pedido recebido", "data": "2026-12-03", "feito": true},
+    {"nome": "Proposta enviada", "data": "2026-12-05", "feito": true},
+    {"nome": "Análise do cliente"},
+    {"nome": "Execução"},
+    {"nome": "Entrega final"}
+  ],
+  "documentos": [
+    {"titulo": "Proposta Técnica", "arquivo": "Proposta_Tecnica.pdf"},
+    {"titulo": "Proposta Comercial", "arquivo": "Proposta_Comercial.pdf"}
+  ],
+  "entregaveis": [
+    {"titulo": "Painel digital", "descricao": "Como o resultado será entregue: painel interativo.", "arquivo": "painel.html", "exemplo": true}
+  ],
+  "responsavel": {"nome": "Equipe Vale Engenharia", "whatsapp": "5577998755764"}
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultar proposta | Vale Engenharia</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/proposta.css?v=1">
+</head>
+<body>
+  <header class="pp-top">
+    <div class="pp-wrap pp-top__in">
+      <a href="/" class="pp-logo" aria-label="Vale Engenharia - site">
+        <img src="/assets/img/logo-vale-dark.svg" alt="">
+        <span><b>Vale <em>Engenharia</em></b><small>e Manutenção Industrial</small></span>
+      </a>
+      <span class="pp-top__tag">Área do cliente</span>
+    </div>
+  </header>
+
+  <main class="pp-wrap">
+    <!-- Acesso -->
+    <section id="acesso" class="pp-card pp-login">
+      <h1>Consultar proposta</h1>
+      <p class="pp-mut">Informe o número da proposta e o código de acesso que enviamos junto com ela.</p>
+      <form id="form" autocomplete="off">
+        <label>Número da proposta
+          <input id="numero" name="numero" required placeholder="VE-2026-001" spellcheck="false" autocapitalize="characters">
+        </label>
+        <label>Código de acesso
+          <input id="codigo" name="codigo" required placeholder="XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters">
+        </label>
+        <button class="pp-btn" type="submit" id="entrar">Abrir proposta</button>
+        <p id="erro" class="pp-erro" role="alert" hidden></p>
+      </form>
+      <p class="pp-nota">🔒 A proposta é cifrada e só abre neste navegador com o código correto. Não guardamos o código no site.</p>
+    </section>
+
+    <!-- Proposta -->
+    <section id="proposta" hidden>
+      <div class="pp-head">
+        <div>
+          <span class="pp-eyebrow" id="p-numero"></span>
+          <h1 id="p-objeto"></h1>
+          <p class="pp-mut" id="p-cliente"></p>
+        </div>
+        <span class="pp-status" id="p-status"></span>
+      </div>
+
+      <div class="pp-grid">
+        <div class="pp-col">
+          <div class="pp-card" id="c-resumo" hidden>
+            <h2>Resumo</h2>
+            <p id="p-resumo"></p>
+          </div>
+          <div class="pp-card">
+            <h2>Documentos</h2>
+            <ul class="pp-docs" id="p-docs"></ul>
+          </div>
+          <div class="pp-card" id="c-entregaveis" hidden>
+            <h2>Entregáveis digitais</h2>
+            <ul class="pp-docs" id="p-entregaveis"></ul>
+          </div>
+        </div>
+        <aside class="pp-col">
+          <div class="pp-card">
+            <h2>Dados da proposta</h2>
+            <dl class="pp-dl" id="p-dados"></dl>
+          </div>
+          <div class="pp-card" id="c-etapas" hidden>
+            <h2>Andamento</h2>
+            <ol class="pp-etapas" id="p-etapas"></ol>
+          </div>
+          <div class="pp-card pp-contato">
+            <h2>Falar com a Vale</h2>
+            <p class="pp-mut" id="p-resp"></p>
+            <a class="pp-btn" id="p-whats" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="pp-btn pp-btn--ghost" id="sair" type="button">Sair</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Visualizador de painel -->
+    <div id="viewer" class="pp-viewer" hidden>
+      <div class="pp-viewer__bar">
+        <b id="viewer-titulo"></b>
+        <button type="button" class="pp-btn pp-btn--ghost" id="viewer-fechar">Fechar</button>
+      </div>
+      <iframe id="viewer-frame" title="Entregável digital" sandbox="allow-scripts allow-popups"></iframe>
+    </div>
+  </main>
+
+  <footer class="pp-foot">
+    <div class="pp-wrap">
+      Valleteclab Empreendimentos Ltda · CNPJ 15.130.181/0001-48 · <a href="https://valeeng.com.br/">valeeng.com.br</a> ·
+      WhatsApp <a href="https://wa.me/5577998755764" target="_blank" rel="noopener">(77) 99875-5764</a><br>
+      Rua Cleriston Andrade, 1189, Sala 210, Luís Eduardo Magalhães/BA
+    </div>
+  </footer>
+  <script src="/js/proposta.js?v=1"></script>
+</body>
+</html>
