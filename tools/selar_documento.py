@@ -18,7 +18,8 @@ Uso:
   # selar (e registrar)
   python3 -I tools/selar_documento.py selar ENTRADA.pdf SAIDA.pdf \
       --numero VE-2026-001 --titulo "Proposta Comercial" \
-      --responsavel "Loame Azevedo da Silva" [--data 2026-12-04] \
+      --responsavel "Loame Azevedo da Silva" [--cargo Diretor] [--data 2026-12-04] \
+      [--assinatura-img assinatura.png]  # sem ela, linha em branco para assinar à mão \
       [--pfx ecnpj.pfx]   # senha em VALLE_PFX_SENHA (ou é pedida no terminal)
       [--icp-externa]     # vai ser assinado depois com A3 (token/cartão)
 
@@ -126,49 +127,68 @@ def espaco_livre_no_fim(pdf: Path, pagina: int, altura_pt: float, rodape_pt: flo
 
 
 # ---------------------------------------------------------------- carimbo
-def desenhar_selo(c, x, y, larg, reg, qr, F, FB, icp):
-    """Selo com QR (canto inferior esquerdo em x, y)."""
-    alt = 118
+ALT_SELO = 150
+
+
+def desenhar_selo(c, x, y, larg, reg, qr, F, FB, icp, assinatura_img=None):
+    """Carimbo com espaço de assinatura + QR de verificação (canto inferior esquerdo em x, y)."""
+    alt = ALT_SELO
     c.saveState()
     c.setFillColorRGB(1, 1, 1)
     c.setStrokeColorRGB(*NAVY)
     c.setLineWidth(1.2)
     c.roundRect(x, y, larg, alt, 6, stroke=1, fill=1)
+    # cabeçalho
     c.setFillColorRGB(*NAVY)
     c.roundRect(x, y + alt - 20, larg, 20, 6, stroke=0, fill=1)
     c.rect(x, y + alt - 20, larg, 8, stroke=0, fill=1)
     c.setFillColorRGB(*OURO)
     c.rect(x, y + alt - 22, larg, 2, stroke=0, fill=1)
     c.setFillColorRGB(1, 1, 1)
-    c.setFont(FB, 9)
-    titulo = "SELO DIGITAL DE AUTENTICIDADE" + (" · ASSINADO COM ICP-BRASIL" if icp else "")
-    c.drawString(x + 10, y + alt - 14, titulo)
-    q = 86
-    c.drawImage(qr, x + 8, y + 7, q, q)
-    tx = x + q + 18
-    linhas = [
-        ("Documento", f"{reg['numero']} · {reg['titulo']}"),
-        ("Emitente", f"{EMITENTE['razao_social']} · CNPJ {EMITENTE['cnpj']}"),
-        ("Responsável", reg["responsavel"]),
-        ("Emitido em", f"Luís Eduardo Magalhães-BA, {data_extenso(datetime.date.fromisoformat(reg['emitido_em']))}"),
-    ]
-    yy = y + alt - 36
-    for rot, val in linhas:
-        c.setFillColorRGB(0.36, 0.40, 0.46)
-        c.setFont(F, 7)
-        c.drawString(tx, yy, rot.upper())
-        c.setFillColorRGB(0, 0, 0)
-        c.setFont(FB, 8.5)
-        c.drawString(tx + 58, yy, val[:78])
-        yy -= 12.5
+    c.setFont(FB, 8.5)
+    c.drawString(x + 10, y + alt - 14, "CARIMBO E ASSINATURA" + (" · ICP-BRASIL" if icp else ""))
+    c.setFont(F, 8)
+    c.drawRightString(x + larg - 10, y + alt - 14, f"{reg['numero']} · {reg['titulo']}"[:70])
+    # coluna da verificação (direita)
+    q = 78
+    col = 112
+    cx = x + larg - col
+    c.setStrokeColorRGB(0.85, 0.87, 0.9)
+    c.setLineWidth(0.8)
+    c.line(cx, y + 8, cx, y + alt - 30)
+    c.drawImage(qr, cx + (col - q) / 2, y + alt - 28 - q, q, q)
+    c.setFillColorRGB(0.36, 0.40, 0.46)
+    c.setFont(F, 6.5)
+    c.drawCentredString(cx + col / 2, y + 30, "CÓDIGO DE VERIFICAÇÃO")
     c.setFillColorRGB(*NAVY)
-    c.setFont(F, 7)
-    c.drawString(tx, yy - 2, "CÓDIGO DE VERIFICAÇÃO")
-    c.setFont(FB, 13)
-    c.drawString(tx + 100, yy - 3.5, fmt_codigo(reg["codigo"]))
-    c.setFont(F, 7.5)
+    c.setFont(FB, 10.5)
+    c.drawCentredString(cx + col / 2, y + 19, fmt_codigo(reg["codigo"]))
+    c.setFont(F, 6.5)
     c.setFillColorRGB(0.2, 0.2, 0.2)
-    c.drawString(tx, y + 10, f"Confira em {VALIDADOR.replace('https://', '')} com o código ou enviando este PDF.")
+    c.drawCentredString(cx + col / 2, y + 9, VALIDADOR.replace("https://", "").rstrip("/"))
+    # coluna da assinatura (esquerda)
+    meio = x + (larg - col) / 2
+    linha_y = y + 62
+    if assinatura_img:
+        c.drawImage(str(assinatura_img), meio - 90, linha_y + 2, 180, 46,
+                    preserveAspectRatio=True, mask="auto", anchor="s")
+    c.setStrokeColorRGB(0, 0, 0)
+    c.setLineWidth(0.7)
+    c.line(meio - 120, linha_y, meio + 120, linha_y)
+    c.setFillColorRGB(0, 0, 0)
+    c.setFont(FB, 9.5)
+    c.drawCentredString(meio, linha_y - 12, reg["responsavel"])
+    yy = linha_y - 23
+    c.setFont(F, 8)
+    sub = " · ".join(v for v in (reg.get("cargo"), reg.get("registro")) if v)
+    if sub:
+        c.drawCentredString(meio, yy, sub)
+        yy -= 10
+    c.drawCentredString(meio, yy, f"{EMITENTE['razao_social']} · CNPJ {EMITENTE['cnpj']}")
+    yy -= 10
+    c.setFillColorRGB(0.36, 0.40, 0.46)
+    c.setFont(F, 7.5)
+    c.drawCentredString(meio, yy, f"Luís Eduardo Magalhães-BA, {data_extenso(datetime.date.fromisoformat(reg['emitido_em']))}")
     c.restoreState()
     return alt
 
@@ -186,7 +206,7 @@ def faixa_margem(c, altura_pag, reg, F, pagina, total):
     c.restoreState()
 
 
-def folha_autenticacao(c, larg, alt, reg, qr, F, FB, icp):
+def folha_autenticacao(c, larg, alt, reg, qr, F, FB, icp, assinatura_img=None):
     """Página extra quando a última não tem espaço para o selo."""
     if LOGO.exists():
         c.drawImage(str(LOGO), 85, alt - 70, width=100, height=34, preserveAspectRatio=True, mask="auto", anchor="sw")
@@ -195,10 +215,10 @@ def folha_autenticacao(c, larg, alt, reg, qr, F, FB, icp):
     c.drawCentredString(larg / 2, alt - 130, "FOLHA DE AUTENTICAÇÃO DIGITAL")
     c.setFont(F, 11)
     c.drawCentredString(larg / 2, alt - 148, f"{reg['numero']} · {reg['titulo']}")
-    desenhar_selo(c, 85, alt - 300, larg - 85 - 57, reg, qr, F, FB, icp)
+    desenhar_selo(c, 85, alt - 330, larg - 85 - 57, reg, qr, F, FB, icp, assinatura_img)
     c.setFillColorRGB(0, 0, 0)
     c.setFont(F, 10)
-    texto = c.beginText(85, alt - 330)
+    texto = c.beginText(85, alt - 360)
     texto.setLeading(15)
     for l in instrucoes(icp):
         texto.textLine(l)
@@ -219,7 +239,7 @@ def instrucoes(icp):
     return l
 
 
-def carimbar(entrada: Path, saida: Path, reg: dict, icp: bool) -> None:
+def carimbar(entrada: Path, saida: Path, reg: dict, icp: bool, assinatura_img=None) -> None:
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen import canvas
     F, FB = fontes()
@@ -227,7 +247,7 @@ def carimbar(entrada: Path, saida: Path, reg: dict, icp: bool) -> None:
     total = len(leitor.pages)
     qr = qr_imagem(f"{VALIDADOR}?c={reg['codigo']}")
     escritor = PdfWriter(clone_from=leitor)
-    alt_selo = 118
+    alt_selo = ALT_SELO
     ult = leitor.pages[-1]
     L, A = float(ult.mediabox.width), float(ult.mediabox.height)
     fim = espaco_livre_no_fim(entrada, total, A)
@@ -240,14 +260,14 @@ def carimbar(entrada: Path, saida: Path, reg: dict, icp: bool) -> None:
         c = canvas.Canvas(buf, pagesize=(l, a))
         faixa_margem(c, a, reg, F, i, total_final)
         if i == total and cabe:
-            desenhar_selo(c, 85, max(64, fim - 24 - alt_selo), l - 85 - 57, reg, qr, F, FB, icp)
+            desenhar_selo(c, 85, max(64, fim - 24 - alt_selo), l - 85 - 57, reg, qr, F, FB, icp, assinatura_img)
         c.save()
         buf.seek(0)
         pag.merge_page(PdfReader(buf).pages[0])
     if pagina_extra:
         buf = io.BytesIO()
         c = canvas.Canvas(buf, pagesize=(L, A))
-        folha_autenticacao(c, L, A, reg, qr, F, FB, icp)
+        folha_autenticacao(c, L, A, reg, qr, F, FB, icp, assinatura_img)
         faixa_margem(c, A, reg, F, total_final, total_final)
         c.save()
         buf.seek(0)
@@ -300,10 +320,11 @@ def cmd_selar(a):
     entrada, saida = Path(a.entrada), Path(a.saida)
     reg = {"versao": 1, "codigo": novo_codigo(), "numero": a.numero.strip().upper(),
            "titulo": a.titulo.strip(), "responsavel": a.responsavel.strip(),
+           "cargo": (a.cargo or "").strip() or None, "registro": (a.registro or "").strip() or None,
            "emitente": EMITENTE, "emitido_em": a.data or datetime.date.today().isoformat(),
            "situacao": "valido", "assinatura": None, "sha256": []}
     icp = bool(a.pfx) or a.icp_externa
-    carimbar(entrada, saida, reg, icp)
+    carimbar(entrada, saida, reg, icp, a.assinatura_img)
     if a.pfx:
         senha = os.environ.get("VALLE_PFX_SENHA") or getpass.getpass("Senha do certificado: ")
         reg["assinatura"] = assinar_icp(saida, Path(a.pfx), senha.encode(), reg)
@@ -350,6 +371,8 @@ def main():
     s.add_argument("entrada"); s.add_argument("saida")
     s.add_argument("--numero", required=True); s.add_argument("--titulo", required=True)
     s.add_argument("--responsavel", required=True); s.add_argument("--data")
+    s.add_argument("--cargo", help='ex.: "Diretor"'); s.add_argument("--registro", help='ex.: "CREA-BA 1021058599"')
+    s.add_argument("--assinatura-img", help="PNG da assinatura (fundo transparente ou branco); sem ela o carimbo sai com a linha em branco para assinar à mão")
     s.add_argument("--pfx"); s.add_argument("--icp-externa", action="store_true")
     s.set_defaults(f=cmd_selar)
     r = sub.add_parser("registrar")
