@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Conformidade SPDA (exemplo) – Vale Engenharia</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f9,#14161a);--card:light-dark(#fff,#1d2026);--ink:light-dark(#1b1f24,#e8eaed);--mut:light-dark(#5d6672,#9aa3ad);--line:light-dark(#e2e5ea,#2c3038);
+--red:light-dark(#c62828,#ef5350);--amb:light-dark(#b26a00,#ffb74d);--gry:light-dark(#6b7280,#9ca3af);--grn:light-dark(#2e7d32,#66bb6a);--acc:light-dark(#0b5cad,#64a8f0)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.banner{background:var(--amb);color:#fff;text-align:center;font-weight:600;padding:6px 12px;font-size:13px}
+header{padding:20px 24px 8px;max-width:1200px;margin:auto}
+h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mut)}
+main{max-width:1200px;margin:auto;padding:8px 24px 24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{font-size:28px;display:block}.kpi span{color:var(--mut);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--acc);outline:2px solid var(--acc)}
+input[type=search]{flex:1;min-width:180px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.wrap{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.area{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.area:hover,.area.sel{outline:2px solid var(--acc)}
+.area h3{margin:0 0 4px;font-size:14px}.area small{color:var(--mut);font-size:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.r{--c:var(--red)}.a{--c:var(--amb)}.g{--c:var(--gry)}
+aside{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px}
+aside h2{margin:0;font-size:18px}.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;color:#fff;background:var(--c);margin:6px 6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}
+.ok{color:var(--grn);font-weight:600}.nok{color:var(--red);font-weight:600}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.ph{aspect-ratio:4/3;border-radius:6px;background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);text-align:center;padding:4px}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:14px 0 2px}
+ul{margin:4px 0;padding-left:18px}
+footer{max-width:1200px;margin:auto;padding:16px 24px 32px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="banner">EXEMPLO ILUSTRATIVO – planta, áreas, medições e fotos fictícias</div>
+<header>
+<h1>Painel de Conformidade SPDA – Planta industrial (exemplo)</h1>
+<p>Proposta de entregável Vale Engenharia · ABNT NBR 5419:2015 · Inspeção: <b>jan/2027</b> · Próxima inspeção sugerida: <b>jan/2028</b></p>
+</header>
+<main>
+<section class="kpis" id="kpis"></section>
+<div class="tools" role="toolbar" aria-label="Filtros">
+<button class="chip" data-f="all" aria-pressed="true">Todas</button>
+<button class="chip" data-f="r" aria-pressed="false"><span class="dot r"></span>Não conforme</button>
+<button class="chip" data-f="a" aria-pressed="false"><span class="dot a"></span>Atenção</button>
+<button class="chip" data-f="g" aria-pressed="false"><span class="dot g"></span>Não avaliada</button>
+<input type="search" id="q" placeholder="Buscar área…" aria-label="Buscar área">
+</div>
+<div class="wrap">
+<div class="grid" id="grid"></div>
+<aside id="det" aria-live="polite"></aside>
+</div>
+</main>
+<footer>
+Painel desenvolvido e mantido pela <b>Vale Engenharia e Manutenção Industrial</b> · <a href="https://valeeng.com.br/" target="_blank" rel="noopener">valeeng.com.br</a> · WhatsApp <a href="https://wa.me/5577998755764" target="_blank" rel="noopener">(77) 99875-5764</a><br>
+Na versão final, cada área traz as medições reais, fotos georreferenciadas, croqui e a ação corretiva com prazo e responsável.
+</footer>
+<script>
+const A=[
+["Subestação Principal","r","Malha de captação rompida em 4 pontos","ALTO","30 dias"],
+["Galpão de Produção A","a","Conexões oxidadas","MÉDIO","90 dias"],
+["Galpão de Produção B","r","Sem SPDA instalado","ALTO","30 dias"],
+["Almoxarifado","a","Descida danificada","MÉDIO","90 dias"],
+["Caldeira","r","Sem continuidade elétrica","CRÍTICO","Imediata"],
+["Sala de Painéis","r","Malha rompida","ALTO","30 dias"],
+["Oficina Mecânica","a","Conexões oxidadas","MÉDIO","90 dias"],
+["Estação de Tratamento de Água","r","Sem SPDA instalado","ALTO","30 dias"],
+["Expedição","a","Captor desalinhado","MÉDIO","90 dias"],
+["Silo 01","r","Descidas sem continuidade","CRÍTICO","Imediata"],
+["Silo 02","a","Conexões oxidadas","MÉDIO","90 dias"],
+["Torre de Resfriamento","a","Malha oxidada","MÉDIO","90 dias"],
+["Tanque de Combustível","r","Aterramento acima do valor de projeto","CRÍTICO","Imediata"],
+["Portaria","a","Descida sem proteção mecânica","MÉDIO","90 dias"],
+["Prédio Administrativo","g","Área nova, a inspecionar","A AVALIAR","Na inspeção"],
+["Laboratório","a","Conexões oxidadas","MÉDIO","90 dias"]
+].map((x,i)=>({id:i,n:x[0],s:x[1],f:x[2],risk:x[3],pr:x[4]}));
+const L={r:"Não conforme",a:"Atenção",g:"Não avaliada"};
+const NP=["I","II","III","II","I","II","III"];
+function rnd(seed){let s=seed*9301+49297;return()=>((s=(s*9301+49297)%233280)/233280)}
+function meas(a){const R=rnd(a.id+3),sem=/Sem SPDA|sem SPDA/.test(a.f);if(a.s==="g"||sem)return null;
+const pts=[];for(let k=1;k<=4;k++){let v=+(0.05+R()*0.12).toFixed(2);if(a.s==="r"&&k<=2)v=+(0.4+R()*2.5).toFixed(2);if(a.s==="a"&&k===1)v=+(0.18+R()*0.1).toFixed(2);pts.push(["Descida D"+k,v])}
+const terra=+(4+R()*(a.s==="r"?14:6)).toFixed(1);return{pts,terra}}
+function acts(a){if(a.s==="g")return["Inspecionar e medir na próxima campanha","Definir nível de proteção pelo gerenciamento de risco (NBR 5419-2)"];
+if(/Sem SPDA|sem SPDA/.test(a.f))return["Elaborar projeto executivo de SPDA (esfera rolante)","Instalar captação, descidas e aterramento","Emitir ART de projeto"];
+if(a.s==="a")return["Limpeza e tratamento das conexões oxidadas","Reaperto e nova medição de continuidade","Acompanhar na próxima inspeção"];
+return["Recompor malha de captação nos trechos rompidos","Refazer conexões e medir continuidade (≤ 0,2 Ω)","Emitir relatório de correção com fotos"]}
+let F="all",Q="",SEL=null;
+function kpis(){const c={r:0,a:0,g:0};A.forEach(a=>c[a.s]++);const crit=A.filter(a=>a.risk==="CRÍTICO").length;
+document.getElementById("kpis").innerHTML=`
+<div class="kpi"><b>${A.length}</b><span>áreas no escopo</span></div>
+<div class="kpi r" style="border-left:5px solid var(--c)"><b>${c.r}</b><span>não conformes</span></div>
+<div class="kpi a" style="border-left:5px solid var(--c)"><b>${c.a}</b><span>em atenção</span></div>
+<div class="kpi g" style="border-left:5px solid var(--c)"><b>${c.g}</b><span>não avaliada</span></div>
+<div class="kpi r" style="border-left:5px solid var(--c)"><b>${crit}</b><span>prioridade imediata</span></div>`}
+function grid(){const g=document.getElementById("grid");g.innerHTML="";
+A.filter(a=>(F==="all"||a.s===F)&&a.n.toLowerCase().includes(Q)).forEach(a=>{const b=document.createElement("button");
+b.className="area "+a.s+(SEL===a.id?" sel":"");b.innerHTML=`<h3><span class="dot"></span>${a.n}</h3><small>${a.f}</small><br><small>Risco: <b>${a.risk}</b> · ${a.pr}</small>`;
+b.onclick=()=>{SEL=a.id;grid();det()};g.appendChild(b)})}
+function det(){const d=document.getElementById("det");if(SEL===null){d.innerHTML='<h2>Selecione uma área</h2><p style="color:var(--mut)">Clique em qualquer área para ver medições, fotos, ações corretivas e prioridade.</p>';return}
+const a=A[SEL],m=meas(a);
+let t=m?`<div class="sec">Continuidade (limite 0,2 Ω)</div><table><tr><th>Ponto</th><th>Medido</th><th>Situação</th></tr>${m.pts.map(p=>`<tr><td>${p[0]}</td><td>${p[1].toFixed(2).replace(".",",")} Ω</td><td class="${p[1]<=0.2?"ok":"nok"}">${p[1]<=0.2?"Conforme":"Não conforme"}</td></tr>`).join("")}</table>
+<div class="sec">Aterramento (queda de potencial)</div><p style="margin:4px 0">${m.terra.toFixed(1).replace(".",",")} Ω</p>`:`<div class="sec">Medições</div><p style="margin:4px 0;color:var(--mut)">${a.s==="g"?"A medir na próxima campanha.":"Sem sistema instalado: não há pontos a medir."}</p>`;
+d.innerHTML=`<h2>${a.n}</h2><span class="tag ${a.s}">${L[a.s]}</span><span class="tag" style="--c:var(--acc)">Risco ${a.risk}</span><span class="tag" style="--c:var(--gry)">Prazo: ${a.pr}</span>
+<div class="sec">Constatação</div><p style="margin:4px 0">${a.f}</p>
+<div class="sec">Nível de proteção sugerido</div><p style="margin:4px 0">NP ${NP[a.id%NP.length]} (a confirmar no gerenciamento de risco)</p>
+${t}
+<div class="sec">Fotos de campo</div><div class="photos"><div class="ph">Foto 1<br>georreferenciada</div><div class="ph">Foto 2<br>detalhe</div><div class="ph">Croqui<br>da área</div></div>
+<div class="sec">Ações corretivas</div><ul>${acts(a).map(x=>`<li>${x}</li>`).join("")}</ul>
+<div class="sec">Responsável / status</div><p style="margin:4px 0">Cliente · Manutenção · <b>Aberta</b></p>`}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{F=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));grid()});
+document.getElementById("q").oninput=e=>{Q=e.target.value.toLowerCase();grid()};
+kpis();grid();det();
+</script>
+</body>
+</html>
