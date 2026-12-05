@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "codigo": "3RSNK26KQ5TX",
+  "codigo": "UZRC9F57MKMF",
   "numero": "VE-2026-002",
   "titulo": "Proposta Comercial - Mão de obra NR-12",
   "responsavel": "Loame Azevedo da Silva",
@@ -11,11 +11,11 @@
     "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
     "cnpj": "15.130.181/0001-48"
   },
-  "emitido_em": "2026-12-04",
+  "emitido_em": "2026-12-05",
   "situacao": "valido",
   "assinatura": null,
   "sha256": [
-    "adf5361bb3a1925d9253a6217edf4f7bf0a36cac6a53a86b432fffc8d4fd70ec"
+    "e8dd0bb6651b7bda525c9710e264da3a188e0d8e8c4eae6ba22b7f7607058549"
   ],
   "paginas": 4
 }

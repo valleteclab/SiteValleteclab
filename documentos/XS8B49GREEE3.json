@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "codigo": "SXV2PM3RH8EZ",
+  "codigo": "XS8B49GREEE3",
   "numero": "VE-2026-002",
   "titulo": "Proposta Técnica - Mão de obra NR-12",
   "responsavel": "Loame Azevedo da Silva",
@@ -11,11 +11,11 @@
     "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
     "cnpj": "15.130.181/0001-48"
   },
-  "emitido_em": "2026-12-04",
+  "emitido_em": "2026-12-05",
   "situacao": "valido",
   "assinatura": null,
   "sha256": [
-    "8924c33772d8a950b4902c461908a68422f2db301778f1930626e8a24c044da0"
+    "5a3b8698c3d8c3c78bd982e61f241f9f635f2ca9ff6ec7fd43407582416dc8f3"
   ],
   "paginas": 6
 }
