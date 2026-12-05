@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "FQVSAXC7W9SW",
+  "numero": "VE-2026-001",
+  "titulo": "Proposta Comercial - Laudo SPDA",
+  "responsavel": "Loame Azevedo da Silva",
+  "cargo": null,
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-04",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "d89ff37ebad329809cadee66ca727d5786c21cd76aa16d3c34239abd63dc23dd"
+  ],
+  "paginas": 2
+}
