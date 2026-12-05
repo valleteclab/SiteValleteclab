@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "3RSNK26KQ5TX",
+  "numero": "VE-2026-002",
+  "titulo": "Proposta Comercial - Mão de obra NR-12",
+  "responsavel": "Loame Azevedo da Silva",
+  "cargo": null,
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-04",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "adf5361bb3a1925d9253a6217edf4f7bf0a36cac6a53a86b432fffc8d4fd70ec"
+  ],
+  "paginas": 4
+}

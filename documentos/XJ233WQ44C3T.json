@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "XJ233WQ44C3T",
+  "numero": "VE-2026-001",
+  "titulo": "Proposta Técnica - Laudo SPDA",
+  "responsavel": "Loame Azevedo da Silva",
+  "cargo": null,
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-04",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "dc0633c7dcfec9a6611892ebe00bf171c661cb4e50ac2988fad5c530ea564399"
+  ],
+  "paginas": 8
+}
