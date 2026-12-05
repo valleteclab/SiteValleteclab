@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificar autenticidade de documento | Vale Engenharia</title>
+  <meta name="description" content="Confira se uma proposta, laudo ou relatório emitido pela Vale Engenharia é autêntico e não foi alterado.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/proposta.css?v=1">
+  <link rel="stylesheet" href="/css/verificar.css?v=1">
+</head>
+<body>
+  <header class="pp-top">
+    <div class="pp-wrap pp-top__in">
+      <a href="/" class="pp-logo" aria-label="Vale Engenharia - site">
+        <img src="/assets/img/logo-vale-dark.svg" alt="">
+        <span><b>Vale <em>Engenharia</em></b><small>e Manutenção Industrial</small></span>
+      </a>
+      <span class="pp-top__tag">Validador</span>
+    </div>
+  </header>
+
+  <main class="pp-wrap vf">
+    <section class="pp-card vf-busca">
+      <h1>Verificar documento</h1>
+      <p class="pp-mut">Confira se uma proposta, laudo ou relatório foi emitido pela Vale Engenharia e se o arquivo não foi alterado.</p>
+
+      <form id="form" autocomplete="off">
+        <label>Código de verificação
+          <span class="vf-linha">
+            <input id="codigo" required placeholder="XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" maxlength="16">
+            <button class="pp-btn" type="submit">Verificar</button>
+          </span>
+        </label>
+        <small class="pp-mut">O código está no selo digital, na última página, e na margem de todas as páginas.</small>
+      </form>
+
+      <div class="vf-ou"><span>ou</span></div>
+
+      <label class="vf-drop" id="drop">
+        <input type="file" id="arquivo" accept="application/pdf,.pdf" hidden>
+        <span class="vf-drop__ico" aria-hidden="true">📄</span>
+        <b>Envie o PDF para conferir</b>
+        <small>Arraste o arquivo aqui ou clique para escolher. Ele é conferido no seu navegador e não é enviado a ninguém.</small>
+      </label>
+    </section>
+
+    <section id="resultado" class="vf-res" hidden aria-live="polite">
+      <div class="vf-banner" id="banner">
+        <span class="vf-banner__ico" id="b-ico"></span>
+        <div>
+          <b id="b-titulo"></b>
+          <p id="b-texto"></p>
+        </div>
+      </div>
+      <div class="pp-card" id="c-dados" hidden>
+        <h2>Dados do documento</h2>
+        <dl class="pp-dl vf-dl" id="dados"></dl>
+        <div id="conferir" class="vf-conferir" hidden>
+          <p>Para ter certeza de que o arquivo que você recebeu é exatamente o emitido, envie o PDF:</p>
+          <button type="button" class="pp-btn pp-btn--ghost" id="btn-pdf">Conferir o PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="vf-como">
+      <h2>Como funciona</h2>
+      <div class="vf-passos">
+        <div><b>1. Selo digital</b><p>Cada documento da Vale sai com um selo com QR code e um código único, registrado no nosso site no momento da emissão.</p></div>
+        <div><b>2. Impressão digital</b><p>Também registramos a impressão digital (SHA-256) do arquivo. Mudar uma única letra, número ou página muda essa impressão digital por completo.</p></div>
+        <div><b>3. Conferência</b><p>Ao enviar o PDF aqui, seu navegador calcula a impressão digital e compara com o registro. O arquivo não sai do seu computador.</p></div>
+      </div>
+      <p class="pp-nota" id="nota-icp">Documentos assinados com certificado ICP-Brasil também podem ser validados no <a href="https://validar.iti.gov.br/" target="_blank" rel="noopener">Validador do ITI</a>.</p>
+    </section>
+  </main>
+
+  <footer class="pp-foot">
+    <div class="pp-wrap">
+      Valleteclab Empreendimentos Ltda · CNPJ 15.130.181/0001-48 · <a href="https://valeeng.com.br/">valeeng.com.br</a> ·
+      WhatsApp <a href="https://wa.me/5577998755764" target="_blank" rel="noopener">(77) 99875-5764</a><br>
+      Rua Cleriston Andrade, 1189, Sala 210, Luís Eduardo Magalhães/BA
+    </div>
+  </footer>
+  <script src="/js/verificar.js?v=1"></script>
+</body>
+</html>

@@ -7,6 +7,8 @@ COPY js ./js
 COPY assets ./assets
 COPY proposta ./proposta
 COPY propostas ./propostas
+COPY verificar ./verificar
+COPY documentos ./documentos
 COPY Caddyfile /etc/caddy/Caddyfile
 # Railway injeta a porta em $PORT (lida no Caddyfile)
 CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
