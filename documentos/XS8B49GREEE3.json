@@ -12,10 +12,13 @@
     "cnpj": "15.130.181/0001-48"
   },
   "emitido_em": "2026-12-05",
-  "situacao": "valido",
+  "situacao": "substituido",
   "assinatura": null,
   "sha256": [
     "5a3b8698c3d8c3c78bd982e61f241f9f635f2ca9ff6ec7fd43407582416dc8f3"
   ],
-  "paginas": 6
+  "paginas": 6,
+  "motivo": "Substituída pela versão final da proposta",
+  "substituido_por": "X9SF7RDVRCKJ",
+  "situacao_em": "2026-12-05"
 }
