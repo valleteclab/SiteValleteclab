@@ -12,10 +12,13 @@
     "cnpj": "15.130.181/0001-48"
   },
   "emitido_em": "2026-12-08",
-  "situacao": "valido",
+  "situacao": "substituido",
   "assinatura": null,
   "sha256": [
     "6b745b6563582010b7f4229476f12de699b71d37a09273a579ec6c25af6e99a5"
   ],
-  "paginas": 6
+  "paginas": 6,
+  "motivo": "Novos preços unitários (08/12/2026)",
+  "substituido_por": "5FV2GMGEBFPS",
+  "situacao_em": "2026-12-08"
 }
