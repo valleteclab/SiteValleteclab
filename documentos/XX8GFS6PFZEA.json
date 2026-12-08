@@ -12,10 +12,13 @@
     "cnpj": "15.130.181/0001-48"
   },
   "emitido_em": "2026-12-08",
-  "situacao": "valido",
+  "situacao": "substituido",
   "assinatura": null,
   "sha256": [
     "e853ecf644bd97fe114330886a277c610ba7f1267d74206f3607aa71a3f6529d"
   ],
-  "paginas": 6
+  "paginas": 6,
+  "motivo": "Anexos consolidados (08/12/2026)",
+  "substituido_por": "WHE3PGZA733E",
+  "situacao_em": "2026-12-08"
 }
