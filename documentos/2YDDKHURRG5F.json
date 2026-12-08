@@ -12,10 +12,13 @@
     "cnpj": "15.130.181/0001-48"
   },
   "emitido_em": "2026-12-08",
-  "situacao": "valido",
+  "situacao": "substituido",
   "assinatura": null,
   "sha256": [
     "01df59452cf28a2be8a29c5e0d3737a162b3cc8f554de0265db30d9d117aa49a"
   ],
-  "paginas": 6
+  "paginas": 6,
+  "motivo": "RT do contrato alterado (08/12/2026)",
+  "substituido_por": "XX8GFS6PFZEA",
+  "situacao_em": "2026-12-08"
 }
