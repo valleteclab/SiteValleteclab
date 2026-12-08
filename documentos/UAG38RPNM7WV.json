@@ -12,10 +12,13 @@
     "cnpj": "15.130.181/0001-48"
   },
   "emitido_em": "2026-12-08",
-  "situacao": "valido",
+  "situacao": "substituido",
   "assinatura": null,
   "sha256": [
     "1a1710c591dc9a865ae2f966c6e787252dedbeb20363608fae8f4b74522ef246"
   ],
-  "paginas": 9
+  "paginas": 9,
+  "motivo": "Versão assinada com e-CNPJ",
+  "substituido_por": "VHJDSGJEQGPU",
+  "situacao_em": "2026-12-08"
 }
