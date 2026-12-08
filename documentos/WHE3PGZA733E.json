@@ -12,10 +12,13 @@
     "cnpj": "15.130.181/0001-48"
   },
   "emitido_em": "2026-12-08",
-  "situacao": "valido",
+  "situacao": "substituido",
   "assinatura": null,
   "sha256": [
     "56b8d561909272f6a7fe328f4c59faf1633ab6778bec24d561842f1a34176318"
   ],
-  "paginas": 6
+  "paginas": 6,
+  "motivo": "Alinhador a laser fornecido pela Contratante",
+  "substituido_por": "Q5ZYJA3TGQU4",
+  "situacao_em": "2026-12-08"
 }

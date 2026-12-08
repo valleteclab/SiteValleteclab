@@ -12,10 +12,13 @@
     "cnpj": "15.130.181/0001-48"
   },
   "emitido_em": "2026-12-08",
-  "situacao": "valido",
+  "situacao": "substituido",
   "assinatura": null,
   "sha256": [
     "07d884462d5427afd8acc5cb7ffab7938583db97dc15a5a2c5432c6ec6c4f1fc"
   ],
-  "paginas": 6
+  "paginas": 6,
+  "motivo": "Retirada a locação do alinhador a laser",
+  "substituido_por": "6GBNRYVQPMZ7",
+  "situacao_em": "2026-12-08"
 }
