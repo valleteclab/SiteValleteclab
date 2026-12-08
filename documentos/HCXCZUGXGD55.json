@@ -1,0 +1,26 @@
+{
+  "versao": 1,
+  "codigo": "HCXCZUGXGD55",
+  "numero": "VE-2026-003",
+  "titulo": "Declaração de Dados Bancários - Pregão Eletrônico",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-08",
+  "situacao": "valido",
+  "assinatura": {
+    "tipo": "ICP-Brasil (PAdES)",
+    "titular": "Common Name: VALLETECLAB EMPREENDIMENTOS LTDA:15130181000148; Organizational Unit: AC SyngularID Multipla, 41347809000171, Videoconferencia, Certificado Digital PJ A1; Organization: ICP-Brasil; Country: BR",
+    "emissor": "Common Name: AC SyngularID Multipla, Organization: ICP-Brasil, Organizational Unit: AC SyngularID, Country: BR",
+    "valido_ate": "2027-09-17"
+  },
+  "sha256": [
+    "ad63c19daf53bf8cc60b3e186f6c89538ad4236e8953a3a22030115bb23c34c7"
+  ],
+  "paginas": 1
+}

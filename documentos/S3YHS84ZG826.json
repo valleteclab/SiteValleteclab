@@ -1,0 +1,26 @@
+{
+  "versao": 1,
+  "codigo": "S3YHS84ZG826",
+  "numero": "VE-2026-003",
+  "titulo": "Declaração de Composição de Preços - Pregão Eletrônico",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-08",
+  "situacao": "valido",
+  "assinatura": {
+    "tipo": "ICP-Brasil (PAdES)",
+    "titular": "Common Name: VALLETECLAB EMPREENDIMENTOS LTDA:15130181000148; Organizational Unit: AC SyngularID Multipla, 41347809000171, Videoconferencia, Certificado Digital PJ A1; Organization: ICP-Brasil; Country: BR",
+    "emissor": "Common Name: AC SyngularID Multipla, Organization: ICP-Brasil, Organizational Unit: AC SyngularID, Country: BR",
+    "valido_ate": "2027-09-17"
+  },
+  "sha256": [
+    "ca727fbd2581a8380000a3f1da493f78d3979abf612acc85e3782ee413efe9db"
+  ],
+  "paginas": 1
+}
