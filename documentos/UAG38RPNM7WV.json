@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "UAG38RPNM7WV",
+  "numero": "VE-2026-003",
+  "titulo": "Declarações - Pregão Eletrônico",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-08",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "1a1710c591dc9a865ae2f966c6e787252dedbeb20363608fae8f4b74522ef246"
+  ],
+  "paginas": 9
+}

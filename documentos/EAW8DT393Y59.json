@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "EAW8DT393Y59",
+  "numero": "VE-2026-003",
+  "titulo": "Proposta de Preços - Pregão Eletrônico",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-08",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "0c0e4675f7162be6f536e93d354b7acefc22fda913b448ab1e40451630f31a89"
+  ],
+  "paginas": 3
+}
