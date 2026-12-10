@@ -152,6 +152,23 @@
     $("viewer").hidden = true; $("viewer-frame").srcdoc = ""; document.body.style.overflow = "";
   });
 
+  /* Painéis interativos guardam o que o cliente digita (comentários, parecer)
+     neste navegador. O painel roda isolado e pede/entrega os dados por mensagem. */
+  const CHAVE_PAINEL = (k) => "vale-painel:" + (dados ? dados.numero : "") + ":" + String(k).slice(0, 80);
+  window.addEventListener("message", (ev) => {
+    const frame = $("viewer-frame");
+    if (!frame || ev.source !== frame.contentWindow || !dados) return;
+    const m = ev.data || {};
+    try {
+      if (m.t === "vale:salvar" && typeof m.k === "string") {
+        localStorage.setItem(CHAVE_PAINEL(m.k), JSON.stringify(m.v));
+      } else if (m.t === "vale:pedir" && typeof m.k === "string") {
+        const v = JSON.parse(localStorage.getItem(CHAVE_PAINEL(m.k)) || "null");
+        if (v) frame.contentWindow.postMessage({ t: "vale:estado", k: m.k, v }, "*");
+      }
+    } catch (e) { /* navegador sem armazenamento: o painel segue funcionando sem guardar */ }
+  });
+
   const q = new URLSearchParams(location.search).get("n");
   if (q) { $("numero").value = normNumero(q); $("codigo").focus(); }
 })();
