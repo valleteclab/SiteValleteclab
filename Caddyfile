@@ -26,6 +26,13 @@
 		Referrer-Policy "no-referrer"
 	}
 
+	# Projeto NR-12 GEFOSCAL: página de cliente, fora dos buscadores.
+	@gefoscal path /gefoscal-nr12 /gefoscal-nr12/*
+	header @gefoscal {
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "no-referrer"
+	}
+
 	# Imagens e demais arquivos: cache de 1 hora.
 	@static path /assets/*
 	header @static Cache-Control "public, max-age=3600"

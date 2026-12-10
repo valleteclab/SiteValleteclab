@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projeto NR-12 das correias GEFOSCAL</title>
+<meta name="claude:search" content="Pré-projeto das proteções NR-12 de 34 correias transportadoras e equipamentos de uma fábrica de fertilizantes, para aprovação do engenheiro. Cada correia tem um modelo 3D girável com as proteções, passarelas e cabo de emergência, o quantitativo de tela, chapa, cantoneira, pintura e homem-hora, e as fotos de campo. Inclui as peças-padrão, a lista de materiais para compra e as anotações de campo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: folha de projeto para o engenheiro aprovar e para o orçamento, seca e completa
+   IDEA: caderno de detalhamento de obra: índice das correias à esquerda, prancha 3D e quadro de quantidades à direita
+   PICTURE: a correia montada em 3D com as proteções amarelas, passarela laranja e cabo vermelho
+   COLOUR and TYPE: grafite, amarelo segurança, laranja, vermelho de emergência; Archivo Narrow + Archivo
+   LAYOUT: faixa de título com números, índice + prancha, peças-padrão, lista de materiais, aprovação, anotações */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f0,#121416);--paper:light-dark(#fff,#1a1d20);--ink:light-dark(#1d2226,#e6e8ea);--mute:light-dark(#5b636a,#9aa3ab);--line:light-dark(#cfd3d5,#383e44);--y:#e3b800;--o:#e07b00;--r:#c0392b;--soft:light-dark(#eeefea,#22262a);--strip:#1d2226}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);max-width:24ch;text-wrap:balance}h2{font-size:30px;margin-bottom:8px}h3{font-size:21px}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--strip);color:#f2f2ee;border-bottom:6px solid var(--y)}
+.top p{color:#c4c9cd;max-width:75ch;margin:10px 0 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#3a4046;margin-top:22px;border:1px solid #3a4046}
+.kpi div{background:var(--strip);padding:12px 14px}.kpi b{display:block;font:700 clamp(24px,3vw,32px) "Archivo Narrow";color:var(--y);white-space:nowrap}.kpi span{font-size:14px;color:#c4c9cd}
+.nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}.nav a{color:#f2f2ee;font-weight:600}
+.lead{color:var(--mute);max-width:72ch;margin:6px 0 0}
+.desk{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}
+@media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr)}}
+.idx{background:var(--paper);border:1px solid var(--line);border-radius:12px;max-height:860px;overflow:auto}
+@media(max-width:900px){.idx{max-height:300px}}
+.idx h4{margin:0;padding:10px 14px 4px;font:600 13px Archivo;color:var(--mute);position:sticky;top:0;background:var(--paper)}
+.idx button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:15px Archivo;padding:9px 14px;min-height:44px;cursor:pointer}
+.idx button small{color:var(--mute);white-space:nowrap}.idx button[aria-current=true]{background:var(--ink);color:var(--paper)}.idx button[aria-current=true] small{color:var(--y)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.v3{position:relative;height:clamp(360px,52vh,560px);background:light-dark(#e6ebee,#171a1d)}
+.v3 canvas{display:block;width:100%;height:100%;touch-action:none}.v3 .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.leg{position:absolute;left:10px;bottom:10px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px;background:color-mix(in srgb,var(--paper) 88%,transparent);padding:6px 10px;border-radius:8px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cap{padding:14px 16px;border-top:1px solid var(--line)}.cap p{margin:6px 0;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font:600 13px Archivo;color:var(--mute);border-bottom:2px solid var(--line);padding:6px 4px}td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+.warn{background:light-dark(#fff6d6,#3a3214);border-left:4px solid var(--y);padding:8px 12px;border-radius:6px;font-size:15px;margin-top:10px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 8px;margin-top:10px}.strip img{flex:none;height:170px;border-radius:8px;scroll-snap-align:start;background:var(--soft)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:14px}.tabs button{flex:none;font:600 15px Archivo;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.tabs button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);margin-right:6px;font-size:13px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.tabs button[aria-pressed=true] b{background:var(--y);color:#1d2226}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.btn{font:600 15px Archivo;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;margin-top:12px}
+.btn:focus-visible,.idx button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+ol li,ul li{margin:4px 0}.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:14px}.sig div{border-bottom:1px solid var(--ink);padding-top:36px;font-size:14px;color:var(--mute)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.notes img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.scroll{overflow-x:auto}.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Proteções NR-12 das correias GEFOSCAL: pré-projeto para aprovação</h1>
+  <p>Levantamento de campo de 09/12/2026. Cada correia tem o modelo 3D com as proteções, o quantitativo e as fotos. O material é fornecido pelo cliente; a VALLETECLAB executa. Rev. 0.</p>
+  <div class="kpi" id="kpi"></div>
+  <nav class="nav"><a href="#correias">Correias</a><a href="#pecas">Peças-padrão</a><a href="#materiais">Lista de materiais</a><a href="#aprovacao">Aprovação</a><a href="#anotacoes">Anotações</a></nav>
+</div></header>
+
+<section class="band" id="correias"><div class="wrap">
+  <h2>Correias e equipamentos</h2>
+  <p class="lead">Escolha um item no índice. Amarelo é proteção nova, laranja é passarela, plataforma e guarda-corpo novos, vermelho é o cabo de emergência e cinza é o que já existe.</p>
+  <div class="desk">
+    <div class="idx" id="idx"></div>
+    <div class="sheet">
+      <div class="v3" id="v3a"><div class="ld">Carregando o modelo 3D…</div>
+        <div class="leg"><span><i style="background:var(--y)"></i>Proteção</span><span><i style="background:var(--o)"></i>Passarela e guarda-corpo</span><span><i style="background:var(--r)"></i>Cabo de emergência</span><span><i style="background:#8b949b"></i>Existente</span></div></div>
+      <div class="cap" id="cap"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="pecas" style="padding-top:0"><div class="wrap">
+  <h2>Peças-padrão</h2>
+  <p class="lead">As peças que se repetem nas correias e nos equipamentos, com as medidas típicas adotadas no quantitativo. O executivo ajusta cada uma à medida real.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="sheet"><div class="v3" id="v3b"><div class="ld">Carregando o modelo 3D…</div></div><div class="cap" id="pcap"></div></div>
+</div></section>
+
+<section class="band" id="materiais" style="padding-top:0"><div class="wrap">
+  <h2>Lista de materiais para o cliente comprar</h2>
+  <p class="lead">Soma de todas as correias e equipamentos, com 10% de perda em tela, chapa, perfis e fixação. A planilha com o detalhe por item está na pasta do projeto.</p>
+  <div class="card scroll"><table id="mat"></table><button class="btn" id="copy" type="button">Copiar lista</button></div>
+</div></section>
+
+<section class="band" id="aprovacao" style="padding-top:0"><div class="wrap">
+  <h2>Para aprovação do engenheiro</h2>
+  <div class="cols">
+    <div class="card"><h3>Critérios adotados</h3><ol id="crit"></ol></div>
+    <div class="card"><h3>O que o engenheiro precisa conferir</h3><ol id="conf"></ol></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Aprovação</h3>
+    <p class="small">Aprovo o conceito das proteções e os quantitativos acima para orçamento e compra, com as ressalvas anotadas.</p>
+    <div class="sig"><div>Nome</div><div>CREA</div><div>ART nº</div><div>Data</div><div>Assinatura</div></div>
+    <p class="small" style="margin-top:14px">Ressalvas:</p><div style="border-bottom:1px solid var(--line);height:28px"></div><div style="border-bottom:1px solid var(--line);height:28px"></div>
+  </div>
+</div></section>
+
+<section class="band" id="anotacoes" style="padding-top:0"><div class="wrap">
+  <h2>Anotações de campo</h2>
+  <p class="lead">Transcrição das 17 páginas do caderno. Os comprimentos de cada correia vêm daqui.</p>
+  <div class="card scroll"><table id="tr"></table></div>
+  <div class="notes" id="notes"></div>
+</div></section>
+
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const f=(n,d=1)=>Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const TR=[['Correia complemento de caminhão','18 m · plataforma, proteção de roletes e rolos de acionamento'],['Enxofre','Fabricação e montagem da mesa vibratória; reforma e pintura das correias do britador e moinhos; adequar segurança das correias de 8 m, 9 m e 25 m; adequar plataformas e guarda-corpo; recuperar a moega; deixar caixas de despoeiramento prontas; exaustor, filtro de mangas e tubulação'],['Misturador','Aumentar passarelas; fabricar e montar proteções do misturador (rodas de ferro e rodas de borracha, acionamentos e correntes)'],['Correia carregamento de produto acabado','22 m · roletes, rolos motriz e acionamento'],['Correia da pilha 01','30 m · roletes, rolos de acionamento e movidos'],['Correias da pilha de produto acabado nº 2','36 m · roletes e rolos; fabricação e montagem da plataforma'],['Correia do bypass','6 m · roletes e rolos'],['Correia de alimentação da begueira','9 m · roletes e rolos'],['Correia de produto acabado','15 m · roletes e rolos'],['Correias de produtos acabado','20 m · roletes e rolos'],['Correia de alimentação do misturador','9 m · roletes e rolos'],['Dosador','6 m · roletes e rolos'],['Dosador fosfato 05','6 m · roletes e rolos'],['Dosador do fosfato 04','roletes e rolos (sem comprimento)'],['Correias mestre das moegas','16 m · roletes e rolos'],['Correia de alimentação das moegas 01','24 m · roletes e rolos'],['Correia alimentação das moegas nº 2','22 m · roletes e rolos; montar passarela'],['Correia do estoque de fosfato 01','12 m · roletes e rolos; fabricar passarela e plataforma'],['Correia de saída do túnel da britagem','26 m · roletes e rolos'],['Correia do estoque de fosfato 02','montar plataforma; roletes e rolos (sem comprimento)'],['Correias de recebimento dos moinhos','36 m · roletes e rolos'],['Correias saída do britador','12 m · roletes e rolos'],['Correia saída do rebrite','6 m · roletes e rolos; adequar plataforma'],['Correia de alimentação da peneira','roletes e rolos; fabricar e montar plataforma e passarela (sem comprimento)'],['Correia saída da peneira','24 m · roletes e rolos'],['Correia saída do secador','12 m · roletes e rolos; fabricar e montar plataforma e passarela'],['Correia do estoque de britagem 01','12 m · roletes e rolos; passarela e plataforma'],['Correia do estoque de britagem nº 02','12 m · roletes e rolos; passarela e plataforma'],['Correia alimentação da túlia 01','18 m · roletes e rolos; passarela e plataforma'],['Correia alimentação da túlia nº 02','18 m · roletes e rolos; passarela'],['Correia alimentação da túlia nº 3','12 m · roletes e rolos'],['Correia de alimentação dos moinhos 1 e 2','18 m · roletes e rolos; plataforma e passarela'],['Correias de alimentação dos moinhos 3 a 7','12 m · roletes e rolos'],['Adequar','Guarda-corpo da plataforma dos moinhos; plataforma das túlias; proteções dos moinhos 1 a 7'],['Observação','Altura da proteção lateral dos roletes: 800 mm']];
+const CRIT=['Proteção fixa, removível só com ferramenta, como primeira opção (NR-12, item 12.38 e seguintes). Proteção móvel com intertravamento só onde o acesso for frequente.','Transportadores contínuos (NR-12, item 12.85 e Anexo; NR-22, item 22.8): proteção nos pontos de agarramento de tambores, rolos de acionamento, movidos e roletes, e cabo de parada de emergência ao longo da correia.','Tela a 150 mm da peça móvel com malha de até 25 mm, dentro da tabela de distâncias de segurança (NR-12 Anexo I, ABNT NBR ISO 13857).','Painel lateral dos roletes com 800 mm de altura (medida de campo), base a 300 mm, em módulos de 2 m parafusados.','Caixas nos tambores de cauda (com o esticador regulável por fora) e de cabeça (com o motorredutor e o acoplamento).','Passarelas de 0,80 m com piso em grade e guarda-corpo de 1,10 m com travessão intermediário e rodapé de 0,20 m.','Acabamento amarelo segurança nas proteções e guarda-corpos.'];
+const CONF=['Medir largura, altura e diâmetro dos tambores de cada correia. A largura de 600 mm (500 mm nos dosadores) foi adotada.','Confirmar os comprimentos não anotados: dosador 04, estoque de fosfato 02 e alimentação da peneira.','Confirmar se a anotação “12 metros” dos moinhos 3 a 7 é uma correia ou cinco dosadoras.','Confirmar a qual pasta de fotos corresponde cada correia de produto acabado (15 m, 20 m e 22 m).','Na apreciação de riscos, retirar os painéis dos trechos fora de alcance (acima de 2,7 m sem acesso) e dos lados encostados em parede. Isso reduz bastante tela e mão de obra.','Dimensionar a estrutura das passarelas e plataformas e a fixação das proteções na estrutura existente.','Definir a categoria do circuito de emergência com a empresa de elétrica (ISO 13849).','Fazer o projeto próprio da mesa vibratória do enxofre e vistoriar a moega antes de orçar a recuperação.'];
+const PD={A:['Tambor de cauda com esticador','Caixa em tela no tambor, mancais e fusos; fundo em chapa. Ajuste do esticador por fora.'],B:['Tambor de cabeça e acionamento','Caixa no tambor de cabeça e caixa do motorredutor e acoplamento.'],C:['Polias e correias em V','Carenagem com frente em tela, contorno e fundo em chapa. Usada nos 7 moinhos.'],D:['Painel lateral dos roletes','Módulos de 2 m × 800 mm em tela com quadro de cantoneira, nos dois lados.'],E:['Bandeja contra queda de material','Calha em chapa sob correias que passam sobre circulação.'],F:['Rodas de apoio do misturador','Caixa em tela em cada estação de rodas.'],G:['Coroa, pinhão e corrente do misturador','Caixas com telhado inclinado e saia em tela na coroa.'],H:['Cabo de emergência','Chaves por cabo nos dois lados, suportes a cada 2,5 m.'],P:['Passarela e guarda-corpo','Passarela de 0,80 m com piso em grade e guarda-corpo de 1,10 m.']};
+let D=null,cur=null,pc='A';
+
+function kpis(){const t=D.tot;$('#kpi').innerHTML=[[t.n,'correias'],[f(t.L,0)+' m','de correia'],[f(t.tela,0)+' m²','de tela'],[f((t.prot_kg+t.est_kg)/1000,1)+' t','de aço'],[f(t.pint,0)+' m²','de pintura'],[f(t.hh,0)+' Hh','de mão de obra']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
+function index(){const g={};for(const r of D.rows)(g[r.area]=g[r.area]||[]).push(r);
+ $('#idx').innerHTML=Object.entries(g).map(([a,rs])=>`<h4>${esc(a)}</h4>`+rs.map(r=>`<button type="button" data-id="${r.id}" aria-current="false"><span>${esc(r.nome)}</span><small>${r.L?f(r.L,0)+' m':r.id}</small></button>`).join('')).join('')}
+function show(id){cur=D.rows.find(r=>r.id===id)||D.rows[0];for(const b of document.querySelectorAll('#idx button'))b.setAttribute('aria-current',String(b.dataset.id===cur.id));
+ const r=cur,inc=[];if(r.L){inc.push('caixa no tambor de cauda (A)','caixa na cabeça e acionamento (B)',`${r.mod} módulos de painel lateral (D)`,`${r.chaves} chaves de emergência (H)`)}if(r.pas)inc.push(`passarela de ${f(r.L,0)} m`);if(r.pla)inc.push('plataforma 2 × 2 m');if(r.adq)inc.push('adequação da plataforma');
+ const q=[['Tela',r.tela,'m²'],['Chapa nº 14',r.chapa,'m²'],['Cantoneira 1"×1/8"',r.cant,'m'],['Parafusos M8',r.paraf,'un',0],['Chaves de emergência',r.chaves,'un',0],['Cabo de aço',r.cabo,'m'],['Aço das proteções',r.prot_kg,'kg',0],['Piso em grade',r.grade,'m²'],['Estrutura',r.estr,'kg',0],['Guarda-corpo',r.gc,'m'],['Pintura',r.pint,'m²'],['Homem-hora',r.hh,'Hh',0]].filter(x=>x[1]>0);
+ $('#cap').innerHTML=`<h3>${esc(r.id)} · ${esc(r.nome)}</h3><p>${r.L?`Comprimento ${f(r.L,0)} m, largura adotada ${f(r.B*1000,0)} mm. `:''}${inc.length?'Inclui: '+esc(inc.join(', '))+'.':''}</p>${r.obs?`<div class="warn">${esc(r.obs)}</div>`:''}
+ <div class="cols" style="margin-top:12px"><table><tr><th>Quantitativo</th><th class="n">Qtd.</th></tr>${q.map(([a,b,u,d])=>`<tr><td>${a}</td><td class="n">${f(b,d??1)} ${u}</td></tr>`).join('')}</table>
+ <div><p style="margin-top:0"><b>Fotos</b> · pasta “${esc(r.foto)}”</p><div class="strip">${(r.fotos||[]).map((p,i)=>`<img src="${esc(p)}" alt="${esc(r.nome)}, foto ${i+1}" loading="lazy">`).join('')||'<span class="small">Sem fotos.</span>'}</div></div></div>`;
+ VA&&VA.show(()=>ASM(VA,r));try{history.replaceState(null,'','#'+r.id.toLowerCase())}catch(e){}}
+function pieces(){$('#tabs').innerHTML=Object.entries(PD).map(([k,[n]])=>`<button type="button" data-k="${k}" aria-pressed="${k===pc}"><b>${k}</b>${n}</button>`).join('')}
+function showP(k){pc=k;for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',String(b.dataset.k===k));$('#pcap').innerHTML=`<h3>${k} · ${PD[k][0]}</h3><p>${PD[k][1]}</p>`;VB&&VB.show(()=>PIECE[k](VB))}
+function mats(){const t=D.tot,P=1.1;const M=[['Tela metal expandido, malha até 25 mm, chapa 2 mm',t.tela*P,'m²'],['Chapa lisa nº 14 (1,9 mm)',t.chapa*P,'m²'],['Cantoneira 1" × 1/8"',t.cant*P,'m'],['Parafuso M8 × 25 com porca e arruela, zincado',t.paraf*P,'un',0],['Chumbador ou parafuso M10 de fixação na estrutura',t.mod*2*P,'un',0],['Chave de emergência por cabo, rearme manual',t.chaves,'un',0],['Cabo de aço Ø 4 a 5 mm com capa vermelha',t.cabo*P,'m',0],['Suporte com olhal para o cabo',t.sup,'un',0],['Kit esticador, mola e grampos',t.chaves,'un',0],['Piso em grade eletrofundida 30 × 100',t.grade*P,'m²'],['Perfis U 4" e cantoneiras (passarelas e plataformas)',t.estr*P,'kg',0],['Guarda-corpo 1,10 m em tubo 1.1/2" com rodapé',t.gc*P,'m',0],['Fundo epóxi ou anticorrosivo',t.fundo_L,'L',0],['Esmalte amarelo segurança, 2 demãos',t.acab_L,'L',0],['Diluente',t.solv_L,'L',0]];
+ $('#mat').innerHTML='<tr><th>Material</th><th class="n">Quantidade</th></tr>'+M.map(([a,b,u,d])=>`<tr><td>${a}</td><td class="n">${f(b,d??1)} ${u}</td></tr>`).join('')+`<tr><td><b>Aço total estimado</b></td><td class="n"><b>${f(t.prot_kg+t.est_kg,0)} kg</b></td></tr><tr><td><b>Homem-hora de fabricação, montagem e pintura</b></td><td class="n"><b>${f(t.hh,0)} Hh</b></td></tr>`;
+ $('#copy').onclick=async e=>{const txt=M.map(([a,b,u,d])=>`${a}: ${f(b,d??1)} ${u}`).join('\n');try{await navigator.clipboard.writeText(txt);e.target.textContent='Copiado'}catch(err){e.target.textContent='Não foi possível copiar'}setTimeout(()=>e.target.textContent='Copiar lista',1800)}}
+function rest(){$('#crit').innerHTML=CRIT.map(c=>`<li>${c}</li>`).join('');$('#conf').innerHTML=CONF.map(c=>`<li>${c}</li>`).join('');
+ $('#tr').innerHTML='<tr><th>Item anotado</th><th>O que foi pedido</th></tr>'+TR.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+ $('#notes').innerHTML=D.notas.map((p,i)=>`<a href="${esc(p)}"><img src="${esc(p)}" alt="Anotação de campo, página ${i+1}" loading="lazy"></a>`).join('')}
+
+// ---------- 3D ----------
+let VA=null,VB=null;
+function viewer(host){const T=THREE;if(!T||!T.OrbitControls){host.querySelector('.ld').textContent='Não foi possível abrir o 3D neste aparelho.';return null}
+ const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+ const scene=new T.Scene();scene.background=new T.Color(dark()?0x171a1d:0xe6ebee);const cam=new T.PerspectiveCamera(38,1,.05,500);
+ const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(ren.domElement);host.querySelector('.ld').remove();
+ const ctl=new T.OrbitControls(cam,ren.domElement);ctl.maxPolarAngle=Math.PI/2.02;scene.add(new T.HemisphereLight(0xffffff,0x80786a,.9));const sun=new T.DirectionalLight(0xffffff,.7);sun.position.set(6,10,8);scene.add(sun);
+ const fl=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:dark()?0x4a4741:0xd8d2c5,roughness:1}));fl.rotation.x=-Math.PI/2;scene.add(fl);
+ const V={T,scene,G:new T.Group()};scene.add(V.G);
+ const draw=()=>ren.render(scene,cam);V.fit=()=>{const b=new T.Box3().setFromObject(V.G),c=b.getCenter(new T.Vector3()),s=b.getSize(new T.Vector3()).length();ctl.target.copy(c);cam.position.copy(c).add(new T.Vector3(s*.5,s*.4,s*.74));cam.near=s/300;cam.far=s*30;cam.updateProjectionMatrix();ctl.update()};
+ V.show=fn=>{scene.remove(V.G);V.G.traverse(o=>{o.geometry&&o.geometry.dispose()});V.G=new T.Group();scene.add(V.G);try{fn()}catch(e){console.error(e)}V.fit();draw()};
+ const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};const ro=new ResizeObserver(size);ro.observe(host);ctl.addEventListener('change',draw);
+ kit(V);return V}
+function kit(V){const T=V.T;const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d');c.strokeStyle='#e3b800';c.lineWidth=5;c.beginPath();c.moveTo(0,32);c.lineTo(32,0);c.lineTo(64,32);c.lineTo(32,64);c.closePath();c.stroke();
+ const tex=new T.CanvasTexture(cv);tex.wrapS=tex.wrapT=T.RepeatWrapping;const cache={};
+ const S=(col,r=.7,m=.25)=>new T.MeshStandardMaterial({color:col,roughness:r,metalness:m});
+ Object.assign(V,{mEq:S(0x8b949b),mDk:S(0x25292d,.9,0),mRub:S(0x1d2023,.95,0),mFr:S(0xe3b800,.6,.2),mOr:S(0xe07b00,.6,.2),mPl:new T.MeshStandardMaterial({color:0xd6ae00,roughness:.6,metalness:.2,side:T.DoubleSide}),mRed:S(0xc0392b,.6,.1),mMot:S(0x3d6e93,.5,.3),mPer:S(0x2f6fb0,.8,0),mSkin:S(0xc99b74,.8,0),mGr:new T.MeshStandardMaterial({color:0x9a6a2a,roughness:.8,metalness:.3,transparent:true,opacity:.75}),hide:new T.MeshBasicMaterial({visible:false})});
+ V.grid=(a,b)=>{const k=a.toFixed(1)+'x'+b.toFixed(1);if(!cache[k]){const t=tex.clone();t.needsUpdate=true;t.repeat.set(a,b);cache[k]=new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.35,side:T.DoubleSide})}return cache[k]};
+ V.add=(geo,mat,x=0,y=0,z=0,g=V.G)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m};
+ V.bx=(w,h,d,mat,x,y,z,g)=>V.add(new T.BoxGeometry(w,h,d),mat,x,y,z,g);
+ V.cz=(r,l,mat,x,y,z,g,s=24)=>{const m=V.add(new T.CylinderGeometry(r,r,l,s),mat,x,y,z,g);m.rotation.x=Math.PI/2;return m};
+ V.cx=(r,l,mat,x,y,z,g,s=24)=>{const m=V.add(new T.CylinderGeometry(r,r,l,s),mat,x,y,z,g);m.rotation.z=Math.PI/2;return m};
+ const M=.12,fr=.035;
+ V.panel=(w,h,kind)=>{const g=new T.Group();g.add(new T.Mesh(new T.PlaneGeometry(w,h),kind==='c'?V.mPl:V.grid(w/M,h/M)));for(const[a,b,x,y]of[[w,fr,0,h/2],[w,fr,0,-h/2],[fr,h,w/2,0],[fr,h,-w/2,0]])V.bx(a,b,fr,V.mFr,x,y,0,g);return g};
+ V.cage=(L,W,H,x,y,z,fc)=>{const g=new T.Group();g.position.set(x,y,z);V.G.add(g);const put=(p,a,b,c2,rx,ry)=>{p.position.set(a,b,c2);p.rotation.set(rx||0,ry||0,0);g.add(p)};
+  if(fc.f)put(V.panel(W,H,fc.f),L/2,0,0,0,Math.PI/2);if(fc.b)put(V.panel(W,H,fc.b),-L/2,0,0,0,Math.PI/2);if(fc.l)put(V.panel(L,H,fc.l),0,0,-W/2);if(fc.r)put(V.panel(L,H,fc.r),0,0,W/2);if(fc.t)put(V.panel(L,W,fc.t),0,H/2,0,Math.PI/2);if(fc.u)put(V.panel(L,W,fc.u),0,-H/2,0,Math.PI/2);return g};
+ V.person=(x,z,y=0)=>{V.bx(.42,.9,.26,V.mDk,x,y+.45,z);V.bx(.46,.62,.28,V.mPer,x,y+1.22,z);V.add(new T.SphereGeometry(.12,14,10),V.mSkin,x,y+1.66,z)};
+ V.conv=(L,B,y,ground)=>{const z=B/2+.08;V.bx(L,.12,.06,V.mEq,L/2,y-.08,z);V.bx(L,.12,.06,V.mEq,L/2,y-.08,-z);V.bx(L,.012,B,V.mRub,L/2,y+.06,0);V.bx(L,.012,B,V.mRub,L/2,y-.32,0);
+  for(let x=.4;x<L;x+=1.2){V.cz(.05,B*.4,V.mEq,x,y,0);V.cz(.05,B*.32,V.mEq,x,y+.05,B*.33);V.cz(.05,B*.32,V.mEq,x,y+.05,-B*.33)}for(let x=1;x<L;x+=3)V.cz(.05,B,V.mEq,x,y-.38,0);
+  for(let x=.5;x<L;x+=3){V.bx(.08,y-.1-ground,.08,V.mEq,x,ground+(y-.1-ground)/2,z);V.bx(.08,y-.1-ground,.08,V.mEq,x,ground+(y-.1-ground)/2,-z)}};
+ V.rail=(x0,x1,z,y)=>{const L=x1-x0;for(let x=x0;x<=x1+1e-6;x+=Math.max(1,L/Math.ceil(L/1.8)))V.bx(.05,1.1,.05,V.mOr,x,y+.55,z);V.cx(.024,L,V.mOr,x0+L/2,y+1.1,z);V.cx(.02,L,V.mOr,x0+L/2,y+.55,z);V.bx(L,.2,.01,V.mOr,x0+L/2,y+.1,z)};
+ V.railZ=(z0,z1,x,y)=>{const L=z1-z0;for(let z=z0;z<=z1+1e-6;z+=Math.max(.8,L/Math.ceil(L/1.8)))V.bx(.05,1.1,.05,V.mOr,x,y+.55,z);V.cz(.024,L,V.mOr,x,y+1.1,z0+L/2);V.cz(.02,L,V.mOr,x,y+.55,z0+L/2);V.bx(.01,.2,L,V.mOr,x,y+.1,z0+L/2)}}
+
+function ASM(V,r){if(!r.L){SPECIAL(V,r);return}
+ const L=r.L,B=r.B,el=r.pas||r.pla,gw=el?2.2:0,y=gw+1.05,fc=B+.1;
+ V.conv(L,B,y,0);
+ // tambores
+ V.cz(.2,fc,V.mEq,0,y-.13,0);V.cz(.25,fc,V.mEq,L,y-.13,0);
+ // A cauda
+ V.cage(1.2,B+.7,.7,-.05,y-.13,0,{b:'t',l:'t',r:'t',t:'t',u:'c'});
+ // B cabeça + motor
+ V.cage(1.1,B+.4,.8,L-.1,y-.13,0,{f:'t',l:'t',r:'t',t:'t',u:'c'});const zm=fc/2+.6;V.bx(.3,.34,.3,V.mMot,L,y-.13,zm-.05);V.cx(.15,.5,V.mMot,L+.35,y-.13,zm-.05);V.cage(1,.55,.55,L+.35,y-.13,zm,{f:'t',b:'t',r:'t',t:'t'});
+ // D painéis
+ const zp=B/2+.23,h=.8,base=gw+.3;for(const s of[1,-1])for(let x=1.2;x<L-1.2-1e-6;x+=2){const w=Math.min(2,L-1.2-x)-.02;if(w<.2)continue;const p=V.panel(w,h,'t');p.position.set(x+w/2+.01,base+h/2,s*zp);V.G.add(p);V.bx(.05,h+.3,.05,V.mFr,x+.01,gw+(h+.3)/2,s*zp)}
+ // H cabo
+ const zc=B/2+.5;for(const s of[1,-1]){for(let x=0;x<=L+1e-6;x+=2.5)V.bx(.04,.22,.04,V.mEq,x,gw+1.15,s*zc);V.cx(.012,L,V.mRed,L/2,gw+1.2,s*zc);V.bx(.14,.2,.1,V.mFr,0,gw+1.15,s*zc);V.bx(.14,.2,.1,V.mFr,L,gw+1.15,s*zc)}
+ // passarela
+ if(r.pas){const z0=-(B/2+.65),z1=z0-.8;V.bx(L,.04,.8,V.mGr,L/2,gw,(z0+z1)/2);V.bx(L,.1,.05,V.mOr,L/2,gw-.07,z1);V.bx(L,.1,.05,V.mOr,L/2,gw-.07,z0);for(let x=.5;x<L;x+=3){V.bx(.08,gw-.1,.08,V.mOr,x,(gw-.1)/2,z1)}V.rail(0,L,z1,gw);V.person(L*.45,(z0+z1)/2,gw)}
+ else if(!el)V.person(L*.45,-(B/2+1.1));
+ // plataforma na cabeça
+ if(r.pla){const x0=L+.6,x1=x0+2;V.bx(2,.05,2,V.mGr,x0+1,gw,0);for(const[a,b]of[[x0,-1],[x0,1],[x1,-1],[x1,1]])V.bx(.08,gw,.08,V.mOr,a,gw/2,b);V.railZ(-1,1,x1,gw);V.rail(x0,x1,1,gw);V.rail(x0,x1,-1,gw)}
+ if(r.adq){const x0=L+.6;V.bx(2,.05,2,V.mEq,x0+1,1.4,0);V.railZ(-1,1,x0+2,1.4);V.rail(x0,x0+2,1,1.4);V.rail(x0,x0+2,-1,1.4)}}
+function SPECIAL(V,r){const k=r.id;
+ if(k==='M01'){for(let i=0;i<4;i++){const g=new V.T.Group();V.G.add(g);const x=i*2.2;V.bx(1,1,1,V.mEq,x,.9,0);V.cz(.1,.3,V.mEq,x,1.2,.6);V.cz(.25,.2,V.mEq,x+1.0,1.2,.6);V.bx(.6,.5,.5,V.mMot,x+1.0,.6,.9);V.cage(1.6,.35,.9,x+.5,1.2,.75,{f:'t',b:'t',r:'t',t:'t'})}V.person(3,-1.3);return}
+ if(k==='M02'||k==='M03'||k==='E01'){V.bx(10,.06,2,V.mEq,5,2.4,0);for(const x of[0,5,10])for(const z of[-1,1])V.bx(.1,2.4,.1,V.mEq,x,1.2,z);V.rail(0,10,1,2.4);V.rail(0,10,-1,2.4);V.person(4,0,2.4);return}
+ if(k==='X01'){PIECE.F(V);return}if(k==='X02'){PIECE.P(V);return}
+ V.bx(3,1.2,2,V.mEq,1.5,.6,0);V.person(1.5,-1.6)}
+const PIECE={
+ A(V){const B=.6;V.conv(3.2,B,1.05,0);V.cz(.2,B+.1,V.mEq,0,.92,0);for(const s of[1,-1]){V.bx(.2,.14,.16,V.mDk,0,.92,s*(B/2+.2));V.cx(.014,.5,V.mEq,-.3,.92,s*(B/2+.2))}V.cage(1.2,B+.7,.7,-.05,.92,0,{b:'t',l:'t',r:'t',t:'t',u:'c'});V.person(1.6,-1.3)},
+ B(V){const B=.6;V.conv(3.2,B,1.05,0);V.G.position.x=0;V.cz(.25,B+.1,V.mEq,3.2,.92,0);V.cage(1.1,B+.4,.8,3.1,.92,0,{f:'t',l:'t',r:'t',t:'t',u:'c'});const zm=.95;V.bx(.3,.34,.3,V.mMot,3.2,.92,zm-.05);V.cx(.15,.5,V.mMot,3.55,.92,zm-.05);V.cage(1,.55,.55,3.55,.92,zm,{f:'t',b:'t',r:'t',t:'t'});V.person(1.5,-1.3)},
+ C(V){const r1=.1,r2=.25,E=.9,b=.15,g=.08,R1=r1+g,R2=r2+g,y=.85,T=V.T;V.cz(r1,b,V.mEq,0,y,0);V.cz(r2,b,V.mEq,E,y,0);V.cz(.2,.55,V.mMot,0,y,-.45);V.bx(.5,y-.2,.4,V.mEq,0,(y-.2)/2,-.45);V.bx(.6,y,.6,V.mEq,E,y/2-.1,-.6);
+  const t2=Math.acos((R1-R2)/E),sh=new T.Shape();sh.moveTo(E+R2*Math.cos(t2),R2*Math.sin(t2));sh.lineTo(R1*Math.cos(t2),R1*Math.sin(t2));sh.absarc(0,0,R1,t2,2*Math.PI-t2,false);sh.lineTo(E+R2*Math.cos(-t2),R2*Math.sin(-t2));sh.absarc(E,0,R2,-t2,t2,false);const dep=b+.1;
+  const fm=new T.Mesh(new T.ShapeGeometry(sh,24),V.grid(8,8));fm.position.set(0,y,dep/2);V.G.add(fm);const em=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false,curveSegments:24}),[V.hide,V.mPl]);em.position.set(0,y,-dep/2);V.G.add(em);const bk=new T.Mesh(new T.ShapeGeometry(sh,24),V.mPl);bk.position.set(0,y,-dep/2);V.G.add(bk);V.person(.45,1.1)},
+ D(V){const B=.6;V.conv(6,B,1.05,0);const z=B/2+.23;for(const s of[1,-1])for(let x=0;x<6;x+=2){const p=V.panel(1.98,.8,'t');p.position.set(x+1,.7,s*z);V.G.add(p);V.bx(.05,1.1,.05,V.mFr,x+.01,.55,s*z)}V.person(3,-1.3)},
+ E(V){const B=.6,y=3.2;V.conv(8,B,y,0);const W=B+.3,yb=y-.55;V.bx(8,.006,W,V.mPl,4,yb,0);V.bx(8,.1,.006,V.mPl,4,yb+.05,W/2);V.bx(8,.1,.006,V.mPl,4,yb+.05,-W/2);for(let x=.2;x<=8;x+=1.5)for(const s of[1,-1])V.bx(.04,.5,.04,V.mFr,x,yb+.25,s*(W/2+.02));V.person(4,0)},
+ F(V){const Dt=1.8,rp=.35,Rr=Dt/2+.08,a=Math.PI/6,dy=(Rr+rp)*Math.cos(a),dz=(Rr+rp)*Math.sin(a),yc=rp+.25+dy;V.cx(Dt/2,6,new V.T.MeshStandardMaterial({color:0xd9cfc0,roughness:.7}),0,yc,0,V.G,40);
+  for(const x of[-1.8,1.8]){V.cx(Rr,.22,V.mDk,x,yc,0,V.G,48);for(const s of[1,-1]){V.cx(rp,.22,V.mRub,x,yc-dy,s*dz,V.G,32)}V.bx(.6,.25,2*dz+.6,V.mEq,x,.125,0)}const W=2*dz+2*rp+.4;for(const x of[-1.8,1.8])V.cage(1.1,W,1.3,x,.65,0,{f:'t',b:'t',l:'t',r:'t'});V.person(0,-(W/2+1.2))},
+ G(V){const Rd=.9,Rc=1.05,w=.25,Rg=1.2,T=V.T,yc=1.6;V.cx(Rd,5,new T.MeshStandardMaterial({color:0xd9cfc0,roughness:.7}),2.5,yc,0,V.G,48);V.cx(Rc,w,V.mDk,0,yc,0,V.G,64);
+  const band=new T.Mesh(new T.CylinderGeometry(Rg,Rg,w+.15,72,1,true,-1.2,Math.PI),V.grid(30,4));band.rotation.z=Math.PI/2;V.G.add(band);band.position.set(0,yc,0);
+  const zp=1.05;V.bx(.6,.5,.5,V.mMot,-1.2,.6,zp);V.cx(.22,.9,V.mMot,-2,.6,zp);V.cage(2.2,.9,1,-1.4,.5,zp,{f:'t',b:'t',l:'t',r:'t',t:'t'});V.bx(2.2,.04,1,V.mFr,-1.4,1.25,zp);V.person(-1,-1.6)},
+ H(V){const B=.6;V.conv(8,B,1.05,0);const z=B/2+.5;for(const s of[1,-1]){for(let x=0;x<=8;x+=2.5)V.bx(.04,1.15,.04,V.mEq,x,.575,s*z);V.cx(.008,8,V.mRed,4,1.12,s*z);V.bx(.14,.2,.1,V.mFr,0,1.1,s*z);V.bx(.14,.2,.1,V.mFr,8,1.1,s*z)}V.person(4,-1.2)},
+ P(V){const B=.6,gw=2.2,y=gw+1.05;V.conv(6,B,y,0);const z0=-(B/2+.65),z1=z0-.8;V.bx(6,.04,.8,V.mGr,3,gw,(z0+z1)/2);for(let x=.5;x<6;x+=3)V.bx(.08,gw,.08,V.mOr,x,gw/2,z1);V.rail(0,6,z1,gw);V.person(3,(z0+z1)/2,gw)}
+};
+
+document.addEventListener('click',e=>{const b=e.target.closest('#idx button');if(b)show(b.dataset.id);const t=e.target.closest('#tabs button');if(t)showP(t.dataset.k)});
+fetch('dados.json').then(r=>r.json()).then(d=>{D=d;kpis();index();pieces();mats();rest();VA=viewer($('#v3a'));VB=viewer($('#v3b'));
+ const h=(location.hash||'').slice(1).toUpperCase();show(D.rows.some(r=>r.id===h)?h:'C01');showP('A')}).catch(e=>{$('#cap').textContent='Não foi possível carregar os dados da página.';console.error(e)});
+}
+</script>
+</body>
+</html>

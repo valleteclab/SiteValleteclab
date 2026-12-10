@@ -10,6 +10,7 @@ COPY propostas ./propostas
 COPY verificar ./verificar
 COPY documentos ./documentos
 COPY painel-exemplo ./painel-exemplo
+COPY gefoscal-nr12 ./gefoscal-nr12
 COPY Caddyfile /etc/caddy/Caddyfile
 # Railway injeta a porta em $PORT (lida no Caddyfile)
 CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
