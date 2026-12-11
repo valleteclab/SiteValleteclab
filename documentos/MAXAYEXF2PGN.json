@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "MAXAYEXF2PGN",
+  "numero": "VE-2026-005",
+  "titulo": "Proposta Comercial VE-2026-005",
+  "responsavel": "Loame Azevedo da Silva",
+  "cargo": null,
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-11",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "f2fc9244d912093956b0336155f7308f9da03fbceae422ec3bdd0173a0e2ac94"
+  ],
+  "paginas": 2
+}
