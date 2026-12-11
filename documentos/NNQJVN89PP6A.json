@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "NNQJVN89PP6A",
+  "numero": "VE-2026-004",
+  "titulo": "Proposta Técnica e Comercial - Regularização de unidade industrial",
+  "responsavel": "Loame Azevedo da Silva",
+  "cargo": null,
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-11",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "758b4303a9904ff72e072248c7ecb16572b45831308cd16088493e8deb56ed8a"
+  ],
+  "paginas": 7
+}
