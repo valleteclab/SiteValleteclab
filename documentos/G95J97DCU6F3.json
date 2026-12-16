@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "G95J97DCU6F3",
+  "numero": "VE-2026-007",
+  "titulo": "Formulário de cotação de preços",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-16",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "70775d7f08ccb94dfe3a0f91f34e9f1ceb04566e4ef7279efec73363d2027c05"
+  ],
+  "paginas": 2
+}
