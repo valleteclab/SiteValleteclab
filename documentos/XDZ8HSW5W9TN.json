@@ -12,7 +12,7 @@
     "cnpj": "15.130.181/0001-48"
   },
   "emitido_em": "2026-12-16",
-  "situacao": "valido",
+  "situacao": "substituido",
   "assinatura": {
     "tipo": "ICP-Brasil (PAdES)",
     "titular": "Common Name: VALLETECLAB EMPREENDIMENTOS LTDA:15130181000148; Organizational Unit: AC SyngularID Multipla, 41347809000171, Videoconferencia, Certificado Digital PJ A1; Organization: ICP-Brasil; Country: BR",
@@ -22,5 +22,8 @@
   "sha256": [
     "4c4a8ce3dc96e718524ee3782c0c1cc5a691217c3afb84069d531fa7b2c2621a"
   ],
-  "paginas": 3
+  "paginas": 3,
+  "motivo": "Versão com rubrica",
+  "substituido_por": "53F8YRGXRDV4",
+  "situacao_em": "2026-12-16"
 }
