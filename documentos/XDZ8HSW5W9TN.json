@@ -1,0 +1,26 @@
+{
+  "versao": 1,
+  "codigo": "XDZ8HSW5W9TN",
+  "numero": "VE-2026-006",
+  "titulo": "Proposta Readequada - Pregão Eletrônico",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-16",
+  "situacao": "valido",
+  "assinatura": {
+    "tipo": "ICP-Brasil (PAdES)",
+    "titular": "Common Name: VALLETECLAB EMPREENDIMENTOS LTDA:15130181000148; Organizational Unit: AC SyngularID Multipla, 41347809000171, Videoconferencia, Certificado Digital PJ A1; Organization: ICP-Brasil; Country: BR",
+    "emissor": "Common Name: AC SyngularID Multipla, Organization: ICP-Brasil, Organizational Unit: AC SyngularID, Country: BR",
+    "valido_ate": "2027-09-17"
+  },
+  "sha256": [
+    "4c4a8ce3dc96e718524ee3782c0c1cc5a691217c3afb84069d531fa7b2c2621a"
+  ],
+  "paginas": 3
+}
