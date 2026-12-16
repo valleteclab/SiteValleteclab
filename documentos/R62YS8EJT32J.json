@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "R62YS8EJT32J",
+  "numero": "VE-2026-007",
+  "titulo": "Proposta de cotação de preços",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-16",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "b5aa8f4b84cec5cd69a946ca809667afc757a7625b4c2b0fb9d57e66c1bfb66d"
+  ],
+  "paginas": 3
+}
