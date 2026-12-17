@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "G9W3MJMQCM7A",
+  "numero": "VE-2026-008",
+  "titulo": "Cotação de preços – materiais de informática",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-17",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "5ba991047926e4def03639486b7371194f5165887c6225bcdde2671a21fa3de4"
+  ],
+  "paginas": 1
+}
