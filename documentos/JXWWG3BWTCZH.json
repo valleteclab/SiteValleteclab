@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "codigo": "JXWWG3BWTCZH",
+  "numero": "VE-2026-009",
+  "titulo": "Cotação de preços - serviço de backup em nuvem",
+  "responsavel": "Jessica Saionara Vale Araujo Azevedo",
+  "cargo": "Sócia-Administradora",
+  "registro": null,
+  "emitente": {
+    "razao_social": "Valleteclab Empreendimentos Ltda",
+    "nome_fantasia": "Vale Engenharia e Manutenção Industrial",
+    "cnpj": "15.130.181/0001-48"
+  },
+  "emitido_em": "2026-12-20",
+  "situacao": "valido",
+  "assinatura": null,
+  "sha256": [
+    "20eb0a2a59f3b03f807dd9d3884931b333e9daab85a6ab8539c3e1ecd5f2a34e"
+  ],
+  "paginas": 3
+}
